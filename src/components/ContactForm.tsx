@@ -91,8 +91,14 @@ const ContactForm = () => {
             type="text"
             value={fullName}
             onChange={(e) => { setFullName(e.target.value); setErrors((p) => ({ ...p, fullName: undefined })); }}
+            aria-invalid={!!errors.fullName}
+            aria-describedby={errors.fullName ? "fullname-error" : undefined}
           />
-          {errors.fullName && <p className="text-sm text-red-500">{errors.fullName}</p>}
+          {errors.fullName && (
+            <p id="fullname-error" className="text-sm text-red-500" role="alert">
+              {errors.fullName}
+            </p>
+          )}
         </LabelInputContainer>
         <LabelInputContainer className="mb-4">
           <Label htmlFor="email">Email Address</Label>
@@ -102,8 +108,14 @@ const ContactForm = () => {
             type="email"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: undefined })); }}
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "email-error" : undefined}
           />
-          {errors.email && <p className="text-sm text-red-500">{errors.email}</p>}
+          {errors.email && (
+            <p id="email-error" className="text-sm text-red-500" role="alert">
+              {errors.email}
+            </p>
+          )}
         </LabelInputContainer>
       </div>
       <div className="grid w-full gap-1.5 mb-4">
@@ -113,8 +125,14 @@ const ContactForm = () => {
           id="content"
           value={message}
           onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: undefined })); }}
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "message-error" : undefined}
         />
-        {errors.message && <p className="text-sm text-red-500">{errors.message}</p>}
+        {errors.message && (
+          <p id="message-error" className="text-sm text-red-500" role="alert">
+            {errors.message}
+          </p>
+        )}
         <p className="text-sm text-muted-foreground">
           I&apos;ll never share your data with anyone else. Pinky promise!
         </p>
