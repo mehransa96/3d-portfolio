@@ -18,13 +18,16 @@ function Footer() {
           const { title, href } = link;
 
           return (
-            <Link
-              className="text-xs underline-offset-4 hover:underline"
-              href={href}
+            <Button
+              variant={"link"}
+              asChild
               key={`l_${index}`}
+              className="text-xs underline-offset-4 hover:underline h-auto p-0"
             >
-              <Button variant={"link"}>{title}</Button>
-            </Link>
+              <Link href={href}>
+                {title}
+              </Link>
+            </Button>
           );
         })}
       </nav>

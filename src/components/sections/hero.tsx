@@ -81,63 +81,68 @@ const HeroSection = () => {
                 </BlurIn>
               </div>
               <div className="mt-8 flex flex-col gap-3 w-fit">
-                <Link
-                  href={
-                    "https://drive.google.com/file/d/1MTSsUA8V7Po2AsNXT8kZ5sLOpzC8l7qm/view?usp=sharing"
-                  }
-                  target="_blank"
-                  className="flex-1"
-                >
-                  <BoxReveal delay={2} width="100%" >
-                    <Button className="flex items-center gap-2 w-full">
+                <BoxReveal delay={2} width="100%" >
+                  <Button className="flex items-center gap-2 w-full flex-1" asChild>
+                    <Link
+                      href={
+                        "https://drive.google.com/file/d/1MTSsUA8V7Po2AsNXT8kZ5sLOpzC8l7qm/view?usp=sharing"
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <File size={24} />
                       <p>Resume</p>
-                    </Button>
-                  </BoxReveal>
-                </Link>
+                    </Link>
+                  </Button>
+                </BoxReveal>
                 <div className="md:self-start flex gap-3">
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
-                      <Link href={"#contact"}>
-                        <Button
-                          variant={"outline"}
-                          className="block w-full overflow-hidden"
-                        >
+                      <Button
+                        variant={"outline"}
+                        className="block w-full overflow-hidden"
+                        asChild
+                      >
+                        <Link href={"#contact"}>
                           Hire Me
-                        </Button>
-                      </Link>
+                        </Link>
+                      </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
                       <p>pls 🥹 🙏</p>
                     </TooltipContent>
                   </Tooltip>
                   <div className="flex items-center h-full gap-2">
-                    <Link
-                      href={config.social.twitter}
-                      target="_blank"
-                    >
-                      <Button variant={"outline"}>
+                    <Button variant={"outline"} size={"icon"} asChild>
+                      <Link
+                        href={config.social.twitter}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Twitter"
+                      >
                         <SiX size={24} />
-                      </Button>
-                    </Link>
-                    <Link
-                      href={config.social.github}
-                      target="_blank"
-                      className="cursor-can-hover"
-                    >
-                      <Button variant={"outline"}>
+                      </Link>
+                    </Button>
+                    <Button variant={"outline"} size={"icon"} asChild className="cursor-can-hover">
+                      <Link
+                        href={config.social.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub"
+                      >
                         <SiGithub size={24} />
-                      </Button>
-                    </Link>
-                    <Link
-                      href={config.social.linkedin}
-                      target="_blank"
-                      className="cursor-can-hover"
-                    >
-                      <Button variant={"outline"}>
+                      </Link>
+                    </Button>
+                    <Button variant={"outline"} size={"icon"} asChild className="cursor-can-hover">
+                      <Link
+                        href={config.social.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                      >
                         <SiLinkedin size={24} />
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 </div>
               </div>
