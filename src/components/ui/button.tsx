@@ -63,6 +63,22 @@ const addClassNameRecursively = (
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
+
+    // If asChild is true, we want to apply pointer-events-none only to the descendants of the direct child,
+    // not to the direct child itself (which becomes the root element).
+    let renderedChildren = children;
+    if (asChild) {
+      if (isValidElement(children)) {
+        const childProps = children.props as Record<string, unknown>;
+        renderedChildren = cloneElement(children, {
+          ...childProps,
+          children: addClassNameRecursively(childProps.children as ReactNode, "pointer-events-none"),
+        } as any);
+      }
+    } else {
+      renderedChildren = addClassNameRecursively(children, "pointer-events-none");
+    }
+
     return (
       <Comp
         className={cn(
@@ -72,8 +88,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         {...props}
       >
-        {/* add pointer-events-none to every child recursively */}
-        {addClassNameRecursively(children, "pointer-events-none")}
+        {renderedChildren}
       </Comp>
     );
   }

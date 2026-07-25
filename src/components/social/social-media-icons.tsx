@@ -34,12 +34,14 @@ const SocialMediaButtons = () => {
   const ref = useRef<HTMLDivElement>(null);
   const show = useInView(ref, { once: true });
   return (
-    <div ref={ref} className="z-10">
+    <div ref={ref} className="z-10 flex gap-1">
       {show &&
         BUTTONS.map((button) => (
-          <Link href={button.href} key={button.name} target="_blank">
-            <Button variant={"ghost"}>{button.icon}</Button>
-          </Link>
+          <Button variant="ghost" size="icon" asChild key={button.name}>
+            <Link href={button.href} target="_blank" aria-label={`Follow on ${button.name}`}>
+              {button.icon}
+            </Link>
+          </Button>
         ))}
     </div>
   );
