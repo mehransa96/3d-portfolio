@@ -1,0 +1,25 @@
+
+> portfolio@0.1.0 dev /app
+> next dev
+
+▲ Next.js 16.2.2 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 554ms
+⚠ `eslint` configuration in next.config.mjs is no longer supported. See more info here: https://nextjs.org/docs/app/api-reference/cli/next#next-lint-options
+⚠ Invalid next.config.mjs options detected:
+⚠     Unrecognized key(s) in object: 'eslint'
+⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+Warning: Custom Cache-Control headers detected for the following routes:
+  - /_next/static/(.*)
+
+Setting a custom Cache-Control header can break Next.js development behavior.
+
+○ Compiling / ...
+ GET / 200 in 19.2s (next.js: 15.6s, application-code: 3.6s)
+[browser] Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly. (<anonymous>)
+[browser] The Spline Runtime only accepts .splinecode files that are generated from Spline export panel. The .spline files are only meant to be used by the Editor.
+[browser] The Spline Runtime only accepts .splinecode files that are generated from Spline export panel. The .spline files are only meant to be used by the Editor.
+[browser] updating from  115 to  120
+[browser] No variable named heading was found in your Spline file. Make sure to create it from Spline editor. (src/components/animated-background.tsx:374:19)
+[browser] No variable named desc was found in your Spline file. Make sure to create it from Spline editor. (src/components/animated-background.tsx:375:19)
